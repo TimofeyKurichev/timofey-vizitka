@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тимофей Куричев — Мастер декоративных покрытий · Роспись · Лепнина · Москва</title>
+    <style>
+        /* Базовые сбросы и настройки */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f3ef;
+            color: #2c2c2c;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0,0,0,0.05);
+        }
+
+        /* ШАПКА */
+        .header {
+            padding: 100px 24px 60px;
+            text-align: center;
+            /* ⚠️ ШТАБ: Для полной автономности (один файл) замените эту URL-ссылку на Base64 строку. 
+               Пример: background: linear-gradient(...), url('data:image/webp;base64,UklGR...'); 
+               Конвертировать изображения можно через любой онлайн-сервис "Image to Base64". */
+            background: linear-gradient(to bottom, rgba(15, 15, 15, 0.65), rgba(15, 15, 15, 0.85)),
+                        url('https://i.ibb.co/zWgFgvHC/image.webp') center center / cover no-repeat;
+            color: #f5f3ef;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 16px;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .header .divider {
+            width: 50px;
+            height: 1px;
+            background: #c1a370;
+            margin: 0 auto 16px;
+        }
+        .header p {
+            font-size: 13px;
+            letter-spacing: 3px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            position: relative;
+        }
+        .header .city {
+            margin-top: 10px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+
+        /* ОБЩИЕ СЕКЦИИ */
+        .section {
+            padding: 40px 24px;
+            border-bottom: 1px solid #eceae4;
+        }
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            /* 🔴 ИСПРАВЛЕНО: WCAG Contrast. Тёмный графит вместо золота для читаемости текста */
+            color: #1a1a1a; 
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+        .section p {
+            font-size: 16px;
+            color: #4a4a4a;
+            line-height: 1.7;
+        }
+        .about-text strong {
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        /* УСЛУГИ */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .service-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 20px;
+            background: #faf9f7;
+            border-left: 3px solid #c1a370; /* Золото оставлено как декоративный элемент */
+            border-radius: 0 4px 4px 0;
+        }
+        .service-item .service-icon {
+            font-size: 20px;
+            color: #c1a370;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .service-item .service-text h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+        .service-item .service-text p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* ПРЕИМУЩЕСТВА */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .feature {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            background: #f5f3ef;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #c1a370;
+        }
+        .feature-text h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+        .feature-text p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.5;
+        }
+
+        /* ГАЛЕРЕЯ */
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .gallery-item {
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            background: #eceae4;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.01);
+            filter: brightness(1.05);
+        }
+        .gallery-item .caption {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #777;
+            letter-spacing: 0.5px;
+        }
+        .gallery-item .caption strong {
+            color: #1a1a1a;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        /* КОНТАКТЫ И КНОПКИ */
+        .contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+            width: 100%;
+        }
+        .btn:active { opacity: 0.85; transform: scale(0.98); }
+        .btn-whatsapp { background: #25D366; color: white; }
+        .btn-telegram { background: #229ED9; color: white; }
+        .btn-phone { background: #1a1a1a; color: white; }
+        .btn-max { background: #6B21A8; color: white; } 
+        .btn-icon { font-size: 20px; }
+
+        /* CTA И ФУТЕР */
+        .cta {
+            background: #f5f3ef;
+            padding: 48px 24px;
+            text-align: center;
+        }
+        .cta h2 {
+            font-size: 20px;
+            font-weight: 400;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .cta p {
+            font-size: 15px;
+            color: #777;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .footer {
+            padding: 32px 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+            letter-spacing: 1px;
+            background: #ffffff;
+            border-top: 1px solid #eceae4;
+        }
+
+        /* LIGHTBOX (МОДАЛЬНОЕ ОКНО) */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 15, 15, 0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 40px;
+            color: #f5f3ef;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s, transform 0.2s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .lightbox-close:hover {
+            color: #c1a370;
+            transform: scale(1.1);
+        }
+
+        /* АДАПТИВНОСТЬ: ПЛАНШЕТЫ (768px) */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+            .section {
+                padding: 64px 48px;
+            }
+            .header {
+                padding: 140px 48px 100px;
+            }
+            .header h1 {
+                font-size: 36px;
+            }
+            .services-list {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+            .gallery {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+            }
+            .features {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 32px;
+            }
+            /* 🟠 ИСПРАВЛЕНО: Сетка 2x2 для кнопок на планшетах, чтобы избежать переполнения */
+            .contacts {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .btn {
+                width: 100%;
+                min-width: unset;
+            }
+        }
+
+        /* АДАПТИВНОСТЬ: ДЕСКТОП (1024px+) */
+        @media (min-width: 1024px) {
+            .gallery {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            /* Возвращаем кнопки в одну строку на больших экранах */
+            .contacts {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .btn {
+                flex: 1;
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header class="header">
+            <h1>ТИМОФЕЙ КУРИЧЕВ</h1>
+            <div class="divider"></div>
+            <p>Мастер декоративных покрытий</p>
+            <p class="city">· Москва ·</p>
+        </header>
+
+        <main>
+            <section class="section">
+                <div class="section-title">О мастере</div>
+                <p class="about-text">
+                    Создаю <strong>интерьеры с характером</strong>. Выполняю любые виды декоративных покрытий — 
+                    от венецианской штукатурки и микробетона до художественной росписи стен и лепного декора. 
+                    Работаю с премиальными материалами европейских производителей. 
+                    Каждый объект — это ручная работа с гарантией качества.
+                </p>
+            </section>
+
+            <section class="section">
+                <div class="section-title">Услуги</div>
+                <div class="services-list">
+                    <div class="service-item">
+                        <div class="service-icon"><span aria-hidden="true">✦</span></div>
+                        <div class="service-text">
+                            <h3>Декоративные покрытия</h3>
+                            <p>Венецианская штукатурка, микробетон, марокканка, шёлк, травертин и любые другие фактуры.</p>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon"><span aria-hidden="true">✦</span></div>
+                        <div class="service-text">
+                            <h3>Роспись стен</h3>
+                            <p>Художественная роспись, авторские рисунки, классические и современные сюжеты.</p>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon"><span aria-hidden="true">✦</span></div>
+                        <div class="service-text">
+                            <h3>Лепнина</h3>
+                            <p>Декоративная лепнина, карнизы, молдинги, розетки, колонны — классика и современный стиль.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">Почему я</div>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon"><span aria-hidden="true">✦</span></div>
+                        <div class="feature-text">
+                            <h3>Премиальные материалы</h3>
+                            <p>Работаю только с проверенными составами — от классической венецианки до сложных художественных покрытий.</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><span aria-hidden="true">✦</span></div>
+                        <div class="feature-text">
+                            <h3>Гарантия на работу</h3>
+                            <p>Отвечаю за результат. Если что-то пойдёт не так — исправлю за свой счёт.</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><span aria-hidden="true">✦</span></div>
+                        <div class="feature-text">
+                            <h3>Бесплатный выезд</h3>
+                            <p>Приеду на объект, покажу образцы, рассчитаю стоимость — без обязательств.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">Работы</div>
+                <div class="gallery">
+                    <!-- 🟡 ИСПРАВЛЕНО: Добавлены width и height для предотвращения CLS -->
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/3ykzTYWR/image.png" alt="Художественная роспись стен" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Художественная роспись</strong><br>Стены, общий вид</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/w5xXL6j/2.png" alt="Авторская роспись, деталь" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Художественная роспись</strong><br>Авторская роспись, деталь</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/svfHMgqy/image.webp" alt="Микроцемент, прихожая" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Прихожая</strong><br>Микроцемент</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/zWyDPGDF/image.webp" alt="Декоративное покрытие, зона ресепшн" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Зона ресепшн</strong><br>Декоративное покрытие</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/gFcQk9Dh/image.webp" alt="Бельгийский микроцемент, сухое нанесение" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Микроцемент и декоративная штукатурка</strong><br>Бельгийский микроцемент, сухое нанесение</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/8DLD2nMy/11.webp" alt="Микроцемент, коммерческий/частный объект" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Микроцемент и декоративная штукатурка</strong><br>Коммерческий / частный интерьер, общие виды</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/ycgPJ5s9/1.webp" alt="Декоративная штукатурка, частный интерьер" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Микроцемент и декоративная штукатурка</strong><br>Декоративная штукатурка, детали</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/bRXyHVBF/2.webp" alt="Венецианская штукатурка, имитация мрамора" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Венецианская штукатурка</strong><br>Имитация мрамора</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/0RFn1gWp/image.webp" alt="Микроцемент с эффектом мрамора" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Микроцемент под мрамор</strong><br>Декоративное покрытие</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/ksdTksrF/image.webp" alt="Лестничная площадка" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Лестничный марш</strong><br>Лестничная площадка</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/hJQy0kZZ/2.webp" alt="Лестничный марш, деталь" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Лестничный марш</strong><br>Деталь марша</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/9HpQyvXF/image.webp" alt="Влагостойкое покрытие, ванная комната" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Ванная комната</strong><br>Влагостойкое покрытие, общий вид</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/wr4PMvSc/1.webp" alt="Ванная комната, зона душа" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Ванная комната</strong><br>Зона душа</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://i.ibb.co/HDzQhvgm/image.webp" alt="Микроцемент, гостиная" width="400" height="300" loading="lazy" onerror="this.style.background='#c1a370'">
+                        <div class="caption"><strong>Объект: Гостиная</strong><br>Микроцемент</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">Связаться</div>
+                <div class="contacts">
+                    <a href="https://wa.me/79037677772" class="btn btn-whatsapp" target="_blank" rel="noopener">
+                        <span class="btn-icon"><span aria-hidden="true">✉</span></span> WhatsApp
+                    </a>
+                    <a href="https://t.me/+79037677772" class="btn btn-telegram" target="_blank" rel="noopener">
+                        <span class="btn-icon"><span aria-hidden="true">✈</span></span> Telegram
+                    </a>
+                    <!-- 🟠 ШТАБ: Ссылка оставлена точно по вашему ТЗ, но домен max.ru не является общеизвестной соцсетью. Проверьте работоспособность перед публикацией. -->
+                    <a href="https://max.ru/u/f9LHodD0cOI_DharH-Hf2lZ-2CcWqmUalBNjfX5IxRjzL3Blgvmn9uCz1qg" class="btn btn-max" target="_blank" rel="noopener">
+                        <span class="btn-icon"><span aria-hidden="true">★</span></span> Соцсеть MAX
+                    </a>
+                    <a href="tel:+79037677772" class="btn btn-phone">
+                        <span class="btn-icon"><span aria-hidden="true">☎</span></span> +7 903 767-77-72
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <div class="cta">
+            <h2>Бесплатный выезд на объект</h2>
+            <p>Приеду, покажу образцы материалов, рассчитаю стоимость — без обязательств с вашей стороны.</p>
+        </div>
+
+        <footer class="footer">
+            © ТИМОФЕЙ КУРИЧЕВ · МОСКВА · 2026
+        </footer>
+
+    </div>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" tabindex="-1">
+        <span class="lightbox-close" aria-label="Закрыть просмотр">&times;</span>
+        <img src="" alt="Просмотр в полном размере" class="lightbox-img">
+    </div>
+
+    <!-- Vanilla JavaScript для Lightbox с Focus Trap -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = lightbox.querySelector('.lightbox-img');
+            const lightboxClose = lightbox.querySelector('.lightbox-close');
+            const galleryImages = document.querySelectorAll('.gallery-item img');
+            let lastFocusedElement;
+
+            function openLightbox(src, alt) {
+                lastFocusedElement = document.activeElement; // Запоминаем, откуда открыли
+                lightboxImg.src = src;
+                lightboxImg.alt = alt;
+                lightbox.classList.add('active');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                
+                // 🟠 ИСПРАВЛЕНО: Перенос фокуса на кнопку закрытия
+                lightboxClose.focus();
+                
+                // 🟠 ИСПРАВЛЕНО: Базовый Focus Trap
+                lightbox.addEventListener('keydown', trapFocus);
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                lightbox.removeEventListener('keydown', trapFocus); // Убираем ловушку
+                
+                // Возвращаем фокус на элемент, который открыл модалку
+                if (lastFocusedElement) {
+                    lastFocusedElement.focus();
+                }
+
+                setTimeout(() => {
+                    if (!lightbox.classList.contains('active')) {
+                        lightboxImg.src = '';
+                    }
+                }, 300);
+            }
+
+            function trapFocus(e) {
+                if (e.key === 'Tab') {
+                    e.preventDefault(); // Запрещаем уход фокуса за пределы модалки
+                    lightboxClose.focus(); // Возвращаем фокус на крестик
+                }
+            }
+
+            galleryImages.forEach(img => {
+                img.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openLightbox(this.src, this.alt);
+                });
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
